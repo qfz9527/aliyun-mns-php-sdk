@@ -10,7 +10,7 @@ class SetQueueAttributeRequest extends BaseRequest
     private $queueName;
     private $attributes;
 
-    public function __construct($queueName, QueueAttributes $attributes = NULL)
+    public function __construct($queueName, ?QueueAttributes $attributes = NULL)
     {
         parent::__construct('put', 'queues/' . $queueName . '?metaoverride=true');
 

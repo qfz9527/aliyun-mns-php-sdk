@@ -44,7 +44,7 @@ class Client
      * @param config: necessary configs
      */
     public function __construct($endPoint, $accessId,
-        $accessKey, $securityToken = NULL, Config $config = NULL)
+        $accessKey, $securityToken = NULL, ?Config $config = NULL)
     {
         $this->client = new HttpClient($endPoint, $accessId,
             $accessKey, $securityToken, $config);
@@ -93,7 +93,7 @@ class Client
      * @throws MnsException if any exception happends
      */
     public function createQueueAsync(CreateQueueRequest $request,
-        AsyncCallback $callback = NULL)
+        ?AsyncCallback $callback = NULL)
     {
         $response = new CreateQueueResponse($request->getQueueName());
         return $this->client->sendRequestAsync($request, $response, $callback);
@@ -113,7 +113,7 @@ class Client
     }
 
     public function listQueueAsync(ListQueueRequest $request,
-        AsyncCallback $callback = NULL)
+        ?AsyncCallback $callback = NULL)
     {
         $response = new ListQueueResponse();
         return $this->client->sendRequestAsync($request, $response, $callback);
@@ -135,7 +135,7 @@ class Client
     }
 
     public function deleteQueueAsync($queueName,
-        AsyncCallback $callback = NULL)
+        ?AsyncCallback $callback = NULL)
     {
         $request = new DeleteQueueRequest($queueName);
         $response = new DeleteQueueResponse();
@@ -214,7 +214,7 @@ class Client
         return $this->client->sendRequest($request, $response);
     }
 
-    public function getAccountAttributesAsync(AsyncCallback $callback = NULL)
+    public function getAccountAttributesAsync(?AsyncCallback $callback = NULL)
     {
         $request = new GetAccountAttributesRequest();
         $response = new GetAccountAttributesResponse();
@@ -238,7 +238,7 @@ class Client
     }
 
     public function setAccountAttributesAsync(AccountAttributes $attributes,
-        AsyncCallback $callback = NULL)
+        ?AsyncCallback $callback = NULL)
     {
         $request = new SetAccountAttributesRequest($attributes);
         $response = new SetAccountAttributesResponse();

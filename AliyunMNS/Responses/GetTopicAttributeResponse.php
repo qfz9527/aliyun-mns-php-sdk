@@ -49,7 +49,7 @@ class GetTopicAttributeResponse extends BaseResponse
         }
     }
 
-    public function parseErrorResponse($statusCode, $content, MnsException $exception = NULL)
+    public function parseErrorResponse($statusCode, $content, ?MnsException $exception = NULL)
     {
         $this->succeed = FALSE;
         $xmlReader = $this->loadXmlContent($content);

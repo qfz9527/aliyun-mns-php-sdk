@@ -9,7 +9,7 @@ class SetAccountAttributesRequest extends BaseRequest
 {
     private $attributes;
 
-    public function __construct(AccountAttributes $attributes = NULL)
+    public function __construct(?AccountAttributes $attributes = NULL)
     {
         parent::__construct('put', '/?accountmeta=true');
 

@@ -79,7 +79,7 @@ class Queue
     }
 
     public function setAttributeAsync(QueueAttributes $attributes,
-        AsyncCallback $callback = NULL)
+        ?AsyncCallback $callback = NULL)
     {
         $request = new SetQueueAttributeRequest($this->queueName, $attributes);
         $response = new SetQueueAttributeResponse();
@@ -102,7 +102,7 @@ class Queue
         return $this->client->sendRequest($request, $response);
     }
 
-    public function getAttributeAsync(AsyncCallback $callback = NULL)
+    public function getAttributeAsync(?AsyncCallback $callback = NULL)
     {
         $request = new GetQueueAttributeRequest($this->queueName);
         $response = new GetQueueAttributeResponse();
@@ -153,7 +153,7 @@ class Queue
     }
 
     public function sendMessageAsync($param,
-        AsyncCallback $callback = NULL)
+        ?AsyncCallback $callback = NULL)
     {
         $request = NULL;
         if ($param instanceof SendMessageRequest){
@@ -190,7 +190,7 @@ class Queue
         return $this->client->sendRequest($request, $response);
     }
 
-    public function peekMessageAsync(AsyncCallback $callback = NULL)
+    public function peekMessageAsync(?AsyncCallback $callback = NULL)
     {
         $request = new PeekMessageRequest($this->queueName);
         $response = new PeekMessageResponse($this->base64);
@@ -219,7 +219,7 @@ class Queue
         return $this->client->sendRequest($request, $response);
     }
 
-    public function receiveMessageAsync(AsyncCallback $callback = NULL)
+    public function receiveMessageAsync(?AsyncCallback $callback = NULL)
     {
         $request = new ReceiveMessageRequest($this->queueName);
         $response = new ReceiveMessageResponse($this->base64);
@@ -248,7 +248,7 @@ class Queue
     }
 
     public function deleteMessageAsync($receiptHandle,
-        AsyncCallback $callback = NULL)
+        ?AsyncCallback $callback = NULL)
     {
         $request = new DeleteMessageRequest($this->queueName, $receiptHandle);
         $response = new DeleteMessageResponse();
@@ -326,7 +326,7 @@ class Queue
     }
 
     public function batchSendMessageAsync($param,
-        AsyncCallback $callback = NULL)
+        ?AsyncCallback $callback = NULL)
     {
         $request = NULL;
         if ($param instanceof BatchSendMessageRequest) {
@@ -373,7 +373,7 @@ class Queue
         return $this->client->sendRequest($request, $response);
     }
 
-    public function batchReceiveMessageAsync(BatchReceiveMessageRequest $request, AsyncCallback $callback = NULL)
+    public function batchReceiveMessageAsync(BatchReceiveMessageRequest $request, ?AsyncCallback $callback = NULL)
     {
         $request->setQueueName($this->queueName);
         $response = new BatchReceiveMessageResponse($this->base64);
@@ -403,7 +403,7 @@ class Queue
         return $this->client->sendRequest($request, $response);
     }
 
-    public function batchPeekMessageAsync($numOfMessages, AsyncCallback $callback = NULL)
+    public function batchPeekMessageAsync($numOfMessages, ?AsyncCallback $callback = NULL)
     {
         $request = new BatchPeekMessageRequest($this->queueName, $numOfMessages);
         $response = new BatchPeekMessageResponse($this->base64);
@@ -433,7 +433,7 @@ class Queue
         return $this->client->sendRequest($request, $response);
     }
 
-    public function batchDeleteMessageAsync($receiptHandles, AsyncCallback $callback = NULL)
+    public function batchDeleteMessageAsync($receiptHandles, ?AsyncCallback $callback = NULL)
     {
         $request = new BatchDeleteMessageRequest($this->queueName, $receiptHandles);
         $response = new BatchDeleteMessageResponse();

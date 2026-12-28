@@ -10,7 +10,7 @@ class SetTopicAttributeRequest extends BaseRequest
     private $topicName;
     private $attributes;
 
-    public function __construct($topicName, TopicAttributes $attributes = NULL)
+    public function __construct($topicName, ?TopicAttributes $attributes = NULL)
     {
         parent::__construct('put', 'topics/' . $topicName . '?metaoverride=true');
 
