@@ -2,7 +2,7 @@
     "name": "qfz927/aliyun-mns-php-sdk",
     "version": "1.4.2",
     "type": "library",
-    "description": "Aliyun Message and Notification Service SDK for PHP, PHP>=5.5.0",
+    "description": "Aliyun Message and Notification Service SDK for PHP, PHP>=7.1",
     "keywords": ["Aliyun", "mns", "MNS", "Message", "Message Service", "Notification"],
     "homepage": "https://github.com/aliyun/aliyun-mns-php-sdk",
     "license": "MIT",
@@ -11,7 +11,7 @@
 		"homepage" : "http://www.aliyun.com/product/mns"
 	}],
     "require": {
-        "php": ">=5.5.0",
+        "php": ">=7.1",
         "psr/http-message": "^1.0 || ^2.0",
         "guzzlehttp/guzzle": ">=6.0.0"
     },

@@ -27,7 +27,7 @@ class HttpClient
     private $endpoint;
 
     public function __construct($endPoint, $accessId,
-        $accessKey, $securityToken = NULL, Config $config = NULL)
+        $accessKey, $securityToken = NULL, ?Config $config = NULL)
     {
         if ($config == NULL)
         {
@@ -118,7 +118,7 @@ class HttpClient
     }
 
     public function sendRequestAsync(BaseRequest $request,
-        BaseResponse &$response, AsyncCallback $callback = NULL)
+        BaseResponse &$response, ?AsyncCallback $callback = NULL)
     {
         $promise = $this->sendRequestAsyncInternal($request, $response, $callback);
         return new MnsPromise($promise, $response);
@@ -130,7 +130,7 @@ class HttpClient
         return $promise->wait();
     }
 
-    private function sendRequestAsyncInternal(BaseRequest &$request, BaseResponse &$response, AsyncCallback $callback = NULL)
+    private function sendRequestAsyncInternal(BaseRequest &$request, BaseResponse &$response, ?AsyncCallback $callback = NULL)
     {
         $this->addRequiredHeaders($request);
 
